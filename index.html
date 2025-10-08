@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sn4ik-Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🍏 Sn4ik-Store</h1>
+    <input type="text" id="searchInput" placeholder="Поиск..." oninput="filterProducts()" />
+    <button id="cartBtn" onclick="toggleCart()">🛒 Корзина (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <div class="controls">
+    <div class="custom-select">
+      <div class="select-selected">Сортировка ▼</div>
+      <div class="select-items select-hide">
+        <div onclick="sortBy('default')">Сортировка</div>
+        <div onclick="sortBy('priceAsc')">Цена ↑</div>
+        <div onclick="sortBy('priceDesc')">Цена ↓</div>
+        <div onclick="sortBy('name')">По названию</div>
+      </div>
+    </div>
+
+    <button id="adminLoginBtn" style="display:none" onclick="adminLogin()">🔐 Войти как админ</button>
+    <button id="logoutBtn" style="display:none" onclick="logoutAdmin()">🚪 Выйти</button>
+    <button id="addBtn" style="display:none" onclick="openAddProduct()">➕ Добавить товар</button>
+  </div>
+
+  <main id="productList"></main>
+  <div id="pagination"></div>
+
+  <!-- Корзина -->
+  <div id="cartOverlay" class="overlay" onclick="overlayClick(event)">
+    <div class="cart-panel" onclick="event.stopPropagation()">
+      <h3>Корзина</h3>
+      <ul id="cartItems"></ul>
+      <p>Итого: <span id="totalPrice">0</span> ₽</p>
+      <div class="cart-buttons">
+        <button class="btn" onclick="clearCart()">🗑 Очистить</button>
+        <button class="btn btn-order" onclick="placeOrder()">💳 Оформить заказ</button>
+        <button class="btn" onclick="toggleCart()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Добавление товара -->
+  <div id="addOverlay" class="overlay" onclick="overlayClick(event)">
+    <div class="add-panel" onclick="event.stopPropagation()">
+      <h3>Добавить товар</h3>
+      <input id="newName" placeholder="Название" />
+      <input id="newPrice" placeholder="Цена" type="number" />
+      <input id="newImg" placeholder="URL картинки" />
+      <textarea id="newSpecs" placeholder="Характеристики (через запятую)"></textarea>
+      <button onclick="addProduct()">Добавить</button>
+      <button onclick="openAddProduct()">Отмена</button>
+    </div>
+  </div>
+
+  <!-- Информация о товаре -->
+  <div id="infoOverlay" class="overlay" onclick="overlayClick(event)">
+    <div class="info-panel" onclick="event.stopPropagation()">
+      <h3 id="infoTitle"></h3>
+      <img id="infoImg" src="" alt="">
+      <p id="infoPrice"></p>
+      <ul id="infoSpecs"></ul>
+
+      <div id="adminEdit" style="display:none">
+        <textarea id="editSpecs"></textarea>
+        <button class="btn" onclick="saveSpecs()">💾 Сохранить</button>
+      </div>
+
+      <button class="btn" onclick="closeInfo()">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
